@@ -85,7 +85,7 @@ Table* squee_get_table_by_name(char *table_name, Database *db);
 
 // Header Functions
 Header* squee_new_empty_header();
-void squee_header_add_column(Header *last, char *header_name, int field_type);
+Header* squee_header_add_column(Header *last, char *header_name, int field_type);
 Header* squee_new_header_with_columns(int begin, int end, char* cols[]);
 
 // Row, RowList, and RowNode Functions

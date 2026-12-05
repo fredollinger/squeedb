@@ -142,29 +142,30 @@ void test_squee_header_add_column() {
     // Keep a pointer to the header as the header var will change after
     // each call of squee_header_add_column()
     Header *head = header;
+    Header *last = header;
 
-    squee_header_add_column(header, "First Name", 2);
-    squee_header_add_column(header, "Last Name", 2);
-    squee_header_add_column(header, "Age", 0);
-    squee_header_add_column(header, "Hourly Rate", 1);
+    last = squee_header_add_column(last, "First Name", SQUEE_STRING);
+    last = squee_header_add_column(last, "Last Name", SQUEE_STRING);
+    last = squee_header_add_column(last, "Age", SQUEE_INT);
+    last = squee_header_add_column(last, "Hourly Rate", SQUEE_FLOAT);
 
     // Start testing
     assert (SQUEE_HEAD == head->field_t);
 
     Header *h = head->next;
-    assert (2 == h->field_t);
+    assert (SQUEE_STRING == h->field_t);
     assert (0 == strcmp("First Name", h->field_name));
 
     h = h->next;
-    assert (2 == h->field_t);
+    assert (SQUEE_STRING == h->field_t);
     assert (0 == strcmp("Last Name", h->field_name));
 
     h = h->next;
-    assert (0 == h->field_t);
+    assert (SQUEE_INT == h->field_t);
     assert (0 == strcmp("Age", h->field_name));
 
     h = h->next;
-    assert (1 == h->field_t);
+    assert (SQUEE_FLOAT == h->field_t);
     assert (0 == strcmp("Hourly Rate", h->field_name));
 
     h = h->next;

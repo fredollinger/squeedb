@@ -28,13 +28,15 @@ Header* squee_new_empty_header() {
     return head;
 }
 
-void squee_header_add_column(Header *last, char *header_name, int field_type) {
+Header* squee_header_add_column(Header *last, char *header_name, int field_type) {
+    // TODO NEED TO GET TO THE END OF THE COLUMN FOR AN INSERT
     Header *neu = (Header*)malloc(sizeof(Header));
     neu->field_name = (char*)malloc(strlen(header_name) + 1);
     neu->field_t = field_type;
     strcpy(neu->field_name, header_name);
     neu->next = last->next;
     last->next = neu;
+    return neu;
 }
 
 int squee_get_field_int(char *type) {
@@ -652,6 +654,7 @@ Table* squee_parse_table_from_buffer (char **buffer, char **pbuffer) {
 
     // Read the header
     table->header = squee_new_empty_header();
+    Header *last = table->header;
 
     // Read Header
     while (**pbuffer != SQUEE_END_HEADER) {
@@ -680,7 +683,7 @@ Table* squee_parse_table_from_buffer (char **buffer, char **pbuffer) {
         int field_type = atoi(type_str);
 
         // printf("squee_read_table_from_file() adding header [%s] \n", field_name);
-        squee_header_add_column(table->header, field_name, field_type);
+        last = squee_header_add_column(last, field_name, field_type);
    
         (*pbuffer)++;
     } // END READ HEADER
