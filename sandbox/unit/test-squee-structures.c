@@ -318,7 +318,6 @@ void test_squee_compare_databases() {
 }
 
 int main() {
-    // Broken Test
     test_squee_header_add_column();
     // Database Tests
     test_squee_compare_databases();
@@ -332,7 +331,6 @@ int main() {
 
     // Table Test
     test_squee_new_empty_table();
-/*
     test_squee_append_table();
 
     // Database Test
@@ -341,5 +339,4 @@ int main() {
     // Header Tests
     test_squee_new_empty_header();
     test_squee_create_header_with_columns();
-*/
 }

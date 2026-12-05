@@ -378,8 +378,11 @@ void squee_print_row(Row *row) {
 // print all rows
 void squee_print_rows(RowList *row_list) {
     printf("print_rows() BEGIN \n");
+    if (NULL == row_list) {
+        printf("squee_print_rows() Empty row list \n");
+        return;
+    }
     Row *curr = row_list->first_row;
-    // if (NULL == row) return;
     while (SQUEE_TAIL != curr->field_t) {
 
         printf("print_rows() id [%i] type [", curr->id);
