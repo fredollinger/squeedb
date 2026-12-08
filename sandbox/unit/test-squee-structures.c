@@ -186,7 +186,7 @@ void test_squee_new_empty_database() {
 }
 
 // For now this is just a wrapper on malloc so no test is needed
-void test_squee_new_empty_table() {
+void test_squee_new_empty_table_list() {
     Table *table = squee_new_empty_table_list();
     assert(0 == table->number_of_rows);
     return;
@@ -256,7 +256,6 @@ void test_squee_create_header_with_columns() {
     check_header(header);
 }
 
-// Tests: Table* squee_create_table(char *name, int num_cols, char* col_names[], char* datatypes[]);
 
 void test_squee_append_table() {
     Database *db = squee_new_empty_database();
@@ -317,26 +316,30 @@ void test_squee_compare_databases() {
     assert (true == squee_compare_databases(db_empty1, db_empty2));
 }
 
+// Commented out functions are implictly tested by other functions
 int main() {
-    test_squee_header_add_column();
-    // Database Tests
-    test_squee_compare_databases();
-    // Header Tests
-    test_squee_compare_headers();
-    test_squee_new_header_with_columns();
-    // Row Tests
-    test_squee_append_row();
-    test_squee_create_row();
-    test_squee_new_empty_row_list();
-
-    // Table Test
-    test_squee_new_empty_table();
-    test_squee_append_table();
-
     // Database Test
     test_squee_new_empty_database();
+    test_squee_new_empty_table_list();
+    test_squee_compare_databases();
+
+    // Table Test
+    // Tests Table* squee_create_table(char *name, int num_cols, char* col_names[], char* datatypes[]);
+    test_squee_append_table();
+    // Table* squee_get_table_by_name(char *table_name, Database *db);
+    // Table* squee_get_table_by_name(char *table_name, Database *db);
 
     // Header Tests
     test_squee_new_empty_header();
     test_squee_create_header_with_columns();
+
+    // Header Tests
+    test_squee_header_add_column();
+    test_squee_compare_headers();
+    test_squee_new_header_with_columns();
+
+    // Row Tests
+    test_squee_append_row();
+    test_squee_create_row();
+    test_squee_new_empty_row_list();
 }
