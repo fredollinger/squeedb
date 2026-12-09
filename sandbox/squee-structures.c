@@ -624,17 +624,19 @@ Row* squee_read_row(Table *table, char **pbuffer) {
 Table* squee_parse_table_from_buffer (char **buffer, char **pbuffer) {
     Table *table = (Table*)malloc(sizeof(Table));
     table->row_list = squee_new_empty_row_list();
-    char *start = *pbuffer;
 
+    (*pbuffer)++;                  // skip START_HEADER
+    char *start = *pbuffer;
     while (**pbuffer != SQUEE_UNIT_SEPARATOR) {
         (*pbuffer)++;
     }
 
+    /*
     if (**pbuffer != SQUEE_START_HEADER) {
         fprintf(stderr, "squee: expected START_HEADER, got 0x%02X\n", (unsigned char)**pbuffer);
         abort();
     }
-    (*pbuffer)++;                  // skip START_HEADER
+    */
 
     size_t len = *pbuffer - start;
     table->name = (char*)malloc(len + 1);
