@@ -477,8 +477,6 @@ int squee_write_single_row_to_file(Row *row, FILE *fd) {
     }
     fputc(SQUEE_RECORD_SEPARATOR, fd);
     fputc(SQUEE_END_ROW, fd);
-
-    fwrite(&squee_end_of_row, sizeof(squee_end_of_row), 1, fd);
     return 0;
 }
 
