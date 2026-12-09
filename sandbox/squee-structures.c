@@ -447,15 +447,7 @@ int squee_write_single_row_to_file(Row *row, FILE *fd) {
     fwrite(&squee_start_of_row, sizeof(squee_start_of_row), 1, fd);
     RowNode *curr = row->next_row_node;
     while (SQUEE_TAIL != curr->field_t) {
-        /*
-        if (SQUEE_HEAD == curr->field_t) {
-            curr = curr->next;
-            continue;
-        }
-        */
-
         RowNode *node = curr->next;
-        while (SQUEE_TAIL != node->field_t) {
             switch(node->field_t) {
                 case SQUEE_INT:
                     fprintf(fd, "%i%c", node->data.i, SQUEE_UNIT_SEPARATOR);
@@ -481,7 +473,6 @@ int squee_write_single_row_to_file(Row *row, FILE *fd) {
                     break;
                 default:
                     break;
-            }
             node = node->next;
         }
         // fprintf(fd, "%c", SQUEE_RECORD_SEPARATOR);
@@ -628,26 +619,6 @@ Row* squee_read_row(Table *table, char **pbuffer) {
     return row;
 }
 
-Table* squee_parse_table_from_buffer (char **buffer, char **pbuffer) {
-    Table *table = (Table*)malloc(sizeof(Table));
-    table->row_list = squee_new_empty_row_list();
-
-    // Need to remove the SQUEE_START_HEADER from the Table Name
-    // (*pbuffer)++;
-    char *start = *pbuffer;
-
-    // while (**pbuffer != SQUEE_START_HEADER) {
-    while (**pbuffer != SQUEE_UNIT_SEPARATOR) {
-        (*pbuffer)++;
-    }
-
-/*
-    while (**pbuffer != SQUEE_START_HEADER) {
-        (*pbuffer)++;
-    }
-*/
-
-
     /*
     printf("start:  %p\n", (void *)start);
     printf("cursor: %p\n", (void *)*pbuffer);
@@ -655,11 +626,27 @@ Table* squee_parse_table_from_buffer (char **buffer, char **pbuffer) {
     printf("current char: %d\n", (unsigned char)**pbuffer);
     */
 
+Table* squee_parse_table_from_buffer (char **buffer, char **pbuffer) {
+    Table *table = (Table*)malloc(sizeof(Table));
+    table->row_list = squee_new_empty_row_list();
+    char *start = *pbuffer;
+
+    while (**pbuffer != SQUEE_UNIT_SEPARATOR) {
+        (*pbuffer)++;
+    }
+
+    if (**pbuffer != SQUEE_START_HEADER) {
+        fprintf(stderr, "squee: expected START_HEADER, got 0x%02X\n", (unsigned char)**pbuffer);
+        abort();
+    }
+    (*pbuffer)++;                  // skip START_HEADER
+
     size_t len = *pbuffer - start;
     table->name = (char*)malloc(len + 1);
     strncpy(table->name, start, len);
     table->name[len] = '\0';
     (*pbuffer)++;      // Skip UNIT_SEPARATOR
+
     int num_rows = (int)**pbuffer - 48;
     // printf("read table start [%s] [%zu] \n", start, len);
     // printf("read table name [%s] [%zu] \n", table->name, len);
