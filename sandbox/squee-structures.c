@@ -459,19 +459,19 @@ int squee_write_single_row_to_file(Row *row, FILE *fd) {
             switch(node->field_t) {
                 case SQUEE_INT:
                     fprintf(fd, "%i%c", node->data.i, SQUEE_UNIT_SEPARATOR);
-                    // printf("%i \n", node->data.i);
+                    printf("%i \n", node->data.i);
                     // fwrite(&node->data.i, sizeof(node->data.i), 1, fd);
                     // fwrite(&squee_unit_separator, sizeof(squee_unit_separator), 1, fd);
                     break;
                 case SQUEE_FLOAT:
                     fprintf(fd, "%f%c", node->data.f, SQUEE_UNIT_SEPARATOR);
-                    // printf("%f \n", node->data.f);
+                    printf("%f \n", node->data.f);
                     // fwrite(&node->data.f, sizeof(node->data.f), 1, fd);
                     // fwrite(&squee_unit_separator, sizeof(squee_unit_separator), 1, fd);
                     break;
                 case SQUEE_STRING:
                     fprintf(fd, "%s%c", node->data.s, SQUEE_UNIT_SEPARATOR);
-                    // printf("%s \n", node->data.s);
+                    printf("%s \n", node->data.s);
                     // fwrite(&node->data.s, sizeof(node->data.s), 1, fd);
                     // fwrite(&squee_unit_separator, sizeof(squee_unit_separator), 1, fd);
                     break;
@@ -632,10 +632,21 @@ Table* squee_parse_table_from_buffer (char **buffer, char **pbuffer) {
     Table *table = (Table*)malloc(sizeof(Table));
     table->row_list = squee_new_empty_row_list();
 
+    // Need to remove the SQUEE_START_HEADER from the Table Name
+    // (*pbuffer)++;
     char *start = *pbuffer;
+
+    // while (**pbuffer != SQUEE_START_HEADER) {
     while (**pbuffer != SQUEE_UNIT_SEPARATOR) {
         (*pbuffer)++;
     }
+
+/*
+    while (**pbuffer != SQUEE_START_HEADER) {
+        (*pbuffer)++;
+    }
+*/
+
 
     /*
     printf("start:  %p\n", (void *)start);
@@ -755,7 +766,7 @@ Database* squee_read_database_from_file(char *file) {
         pbuffer++;
         c++;
     }
-    // printf("\n");
+    printf("\n");
 
     pbuffer++;
     num_tables = (int)*pbuffer - 48;
