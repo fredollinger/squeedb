@@ -444,43 +444,40 @@ void squee_print_header(Header *hdr) {
 
 // Write a single row to a file
 int squee_write_single_row_to_file(Row *row, FILE *fd) {
-    fwrite(&squee_start_of_row, sizeof(squee_start_of_row), 1, fd);
-    RowNode *curr = row->next_row_node;
-    while (SQUEE_TAIL != curr->field_t) {
-        RowNode *node = curr->next;
-            switch(node->field_t) {
-                case SQUEE_INT:
-                    fprintf(fd, "%i%c", node->data.i, SQUEE_UNIT_SEPARATOR);
-                    printf("%i \n", node->data.i);
-                    // fwrite(&node->data.i, sizeof(node->data.i), 1, fd);
-                    // fwrite(&squee_unit_separator, sizeof(squee_unit_separator), 1, fd);
-                    break;
-                case SQUEE_FLOAT:
-                    fprintf(fd, "%f%c", node->data.f, SQUEE_UNIT_SEPARATOR);
-                    printf("%f \n", node->data.f);
-                    // fwrite(&node->data.f, sizeof(node->data.f), 1, fd);
-                    // fwrite(&squee_unit_separator, sizeof(squee_unit_separator), 1, fd);
-                    break;
-                case SQUEE_STRING:
-                    fprintf(fd, "%s%c", node->data.s, SQUEE_UNIT_SEPARATOR);
-                    printf("%s \n", node->data.s);
-                    // fwrite(&node->data.s, sizeof(node->data.s), 1, fd);
-                    // fwrite(&squee_unit_separator, sizeof(squee_unit_separator), 1, fd);
-                    break;
-                case SQUEE_DATE:
-                    break;
-                case SQUEE_TAIL:
-                    break;
-                default:
-                    break;
+    fputc(SQUEE_START_ROW, fd);
+
+    // fwrite(&squee_start_of_row, sizeof(squee_start_of_row), 1, fd);
+    // RowNode *curr = row->next_row_node;
+
+    for (RowNode *node = row->next_row_node->next;
+        node->field_t != SQUEE_TAIL;
+         node = node->next) 
+    {
+        switch(node->field_t) {
+            case SQUEE_INT:
+                fprintf(fd, "%i%c", node->data.i, SQUEE_UNIT_SEPARATOR);
+                // printf("%i \n", node->data.i);
+                break;
+            case SQUEE_FLOAT:
+                fprintf(fd, "%f%c", node->data.f, SQUEE_UNIT_SEPARATOR);
+                // printf("%f \n", node->data.f);
+                break;
+            case SQUEE_STRING:
+                fprintf(fd, "%s%c", node->data.s, SQUEE_UNIT_SEPARATOR);
+                // printf("%s \n", node->data.s);
+                break;
+            case SQUEE_DATE:
+                break;
+            case SQUEE_TAIL:
+                break;
+            default:
+                break;
             node = node->next;
         }
-        // fprintf(fd, "%c", SQUEE_RECORD_SEPARATOR);
-        fwrite(&squee_record_separator, sizeof(squee_record_separator), 1, fd);
-        curr = curr->next;
     }
+    fputc(SQUEE_RECORD_SEPARATOR, fd);
+    fputc(SQUEE_END_ROW, fd);
 
-    // fprintf(fd, "%c", SQUEE_END_ROW);
     fwrite(&squee_end_of_row, sizeof(squee_end_of_row), 1, fd);
     return 0;
 }

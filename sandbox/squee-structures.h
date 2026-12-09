@@ -10,7 +10,6 @@
 // Datatypes
 
 // Delimiters
-#define SQUEE_UNIT_SEPARATOR    0x1F
 #define SQUEE_RECORD_SEPARATOR  0x1E // 30
 #define SQUEE_UNIT_SEPARATOR    0x1F // 31
 #define SQUEE_START_HEADER      0x02
