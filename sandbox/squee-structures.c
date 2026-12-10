@@ -475,7 +475,6 @@ int squee_write_single_row_to_file(Row *row, FILE *fd) {
             node = node->next;
         }
     }
-    fputc(SQUEE_RECORD_SEPARATOR, fd);
     fputc(SQUEE_END_ROW, fd);
     return 0;
 }
@@ -517,7 +516,6 @@ int squee_write_database_to_file(char *file, Database *db) {
     FILE *fd = fopen(file, "w");
     if (NULL == fd) {
         printf("Error writing to [%s] errono [%i] \n", file, errno);
-        fclose(fd);
         return(1);
     }
 
