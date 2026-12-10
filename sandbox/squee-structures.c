@@ -18,18 +18,17 @@ static const char squee_end_of_row[2] = { SQUEE_END_ROW, '\0' };
 // HEADER METHODS
 Header* squee_new_empty_header() {
     Header *head = (Header*)malloc(sizeof(Header));
-    Header *tail = (Header*)malloc(sizeof(Header));
-    head->next = tail;
+    // Header *tail = (Header*)malloc(sizeof(Header));
+    head->next =NULL;
     head->field_t = SQUEE_HEAD;
-    tail->field_t = SQUEE_TAIL;
-    tail->next = NULL;
+    // tail->field_t = SQUEE_TAIL;
+    // tail->next = NULL;
     head->field_name = NULL;
-    tail->field_name = NULL;
+    // tail->field_name = NULL;
     return head;
 }
 
 Header* squee_header_add_column(Header *last, char *header_name, int field_type) {
-    // TODO NEED TO GET TO THE END OF THE COLUMN FOR AN INSERT
     Header *neu = (Header*)malloc(sizeof(Header));
     neu->field_name = (char*)malloc(strlen(header_name) + 1);
     neu->field_t = field_type;

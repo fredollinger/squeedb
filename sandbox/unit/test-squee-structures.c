@@ -50,8 +50,8 @@ void check_empty_table(Table *table) {
 // Ensure an empty Header is correct
 void check_empty_header(Header *header) {
     assert (SQUEE_HEAD == header->field_t);
-    header = header->next;
-    assert (SQUEE_TAIL == header->field_t);
+    assert (SQUEE_HEAD == header->field_t);
+    assert (NULL == header->next);
 }
 
 // Ensure an empty Row is correct
@@ -168,10 +168,7 @@ void test_squee_header_add_column() {
     assert (SQUEE_FLOAT == h->field_t);
     assert (0 == strcmp("Hourly Rate", h->field_name));
 
-    h = h->next;
-    assert (SQUEE_TAIL == h->field_t);
-
-    // Teardown
+    assert (NULL == h->next);
 }
 
 void test_squee_new_empty_row_list() {
