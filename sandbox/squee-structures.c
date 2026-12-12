@@ -18,13 +18,9 @@ static const char squee_end_of_row[2] = { SQUEE_END_ROW, '\0' };
 // HEADER METHODS
 Header* squee_new_empty_header() {
     Header *head = (Header*)malloc(sizeof(Header));
-    // Header *tail = (Header*)malloc(sizeof(Header));
     head->next =NULL;
     head->field_t = SQUEE_HEAD;
-    // tail->field_t = SQUEE_TAIL;
-    // tail->next = NULL;
     head->field_name = NULL;
-    // tail->field_name = NULL;
     return head;
 }
 
@@ -257,8 +253,17 @@ Row* squee_append_row_to_table(Table *table, Row *row) {
         row->next = last;
     }
 
+    if (NULL == table->row_list->first_row) {
+         table->row_list->first_row = row;
+         table->row_id = 1;
+         table->number_of_rows++;
+         row->id = table->row_id;
+         return row;
+    }
+
     Row *prev = table->row_list->first_row;
-    while (SQUEE_TAIL != prev->next->field_t) {
+
+    while (NULL != prev->next) {
         prev = prev->next;
     }
     Row *last = prev->next;
@@ -382,7 +387,7 @@ void squee_print_rows(RowList *row_list) {
         return;
     }
     Row *curr = row_list->first_row;
-    while (SQUEE_TAIL != curr->field_t) {
+    while (NULL != curr->next) {
 
         printf("print_rows() id [%i] type [", curr->id);
         squee_print_field_type(curr->field_t);
@@ -480,7 +485,7 @@ int squee_write_single_row_to_file(Row *row, FILE *fd) {
 
 int squee_write_rows_to_file(RowList *row_list, FILE *fd) {
     Row *curr = row_list->first_row;
-    while(SQUEE_TAIL != curr->field_t) {
+    while(NULL != curr->next) {
         squee_write_single_row_to_file(curr, fd);
         curr = curr->next; 
     }
