@@ -627,18 +627,17 @@ Table* squee_parse_table_from_buffer (char **buffer, char **pbuffer) {
     Table *table = (Table*)malloc(sizeof(Table));
     table->row_list = squee_new_empty_row_list();
 
+
+    while (**pbuffer != SQUEE_START_HEADER) {
+        (*pbuffer)++;
+    }
     (*pbuffer)++;                  // skip START_HEADER
+
     char *start = *pbuffer;
+
     while (**pbuffer != SQUEE_UNIT_SEPARATOR) {
         (*pbuffer)++;
     }
-
-    /*
-    if (**pbuffer != SQUEE_START_HEADER) {
-        fprintf(stderr, "squee: expected START_HEADER, got 0x%02X\n", (unsigned char)**pbuffer);
-        abort();
-    }
-    */
 
     size_t len = *pbuffer - start;
     table->name = (char*)malloc(len + 1);
@@ -813,12 +812,12 @@ bool squee_compare_tables(Table *table1, Table *table2) {
     while (SQUEE_TAIL != tbl1->field_t) {
         if (0 != strcmp(tbl1->name, tbl2->name)) {
             printf("Table names are not the same [%s] [%s] \n", tbl1->name, tbl2->name);
-            return false;
+            abort();
         }
         printf("");
         if (!squee_compare_headers(tbl1->header, tbl2->header)) {
             printf("Headers are not the same \n");
-            return false;
+            abort();
         }
         tbl1 = tbl1->next;
         tbl2 = tbl2->next;
