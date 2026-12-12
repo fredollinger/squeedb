@@ -28,8 +28,8 @@ int main() {
     Database *db2 = squee_read_database_from_file("smoke.db");
     squee_compare_databases(db, db2);
 
-/*
     squee_write_database_to_file("smoke2.db", db);
+/*
     Database *db3 = squee_read_database_from_file("smoke2.db");
     squee_compare_databases(db, db3);
 */
