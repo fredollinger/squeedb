@@ -110,7 +110,6 @@ Table* squee_create_table(char *name, int num_cols, char* col_names[], char* dat
     table->name = strdup(name);
     table->header = squee_create_header_with_columns(num_cols, col_names, datatypes);
     table->field_t = SQUEE_DATA;
-    // FKO TODO NEED TO MAKE A squee_new_empty_row instead of this
     table->row_list = squee_new_empty_row_list();
     return table;
 }
@@ -246,13 +245,8 @@ Table* squee_get_table_by_name(char *table_name, Database *db) {
 }
 
 Row* squee_append_row_to_table(Table *table, Row *row) {
-    // Special case where the list is empty
-    if (SQUEE_TAIL == table->row_list->first_row->field_t) {
-        Row *last = table->row_list->first_row;
-        table->row_list->first_row = row;
-        row->next = last;
-    }
 
+/*
     if (NULL == table->row_list->first_row) {
          table->row_list->first_row = row;
          table->row_id = 1;
@@ -260,12 +254,23 @@ Row* squee_append_row_to_table(Table *table, Row *row) {
          row->id = table->row_id;
          return row;
     }
+*/
+
+    // Special case where the list is empty, only the tail will be there
+    if (SQUEE_TAIL == table->row_list->first_row->field_t) {
+        Row *last = table->row_list->first_row;
+        table->row_list->first_row = row;
+        row->next = last;
+        return row;
+    }
 
     Row *prev = table->row_list->first_row;
 
-    while (NULL != prev->next) {
+    // We need to find the second last row
+    while (SQUEE_TAIL != prev->next) {
         prev = prev->next;
     }
+
     Row *last = prev->next;
     prev->next = row;
     row->next = last;
