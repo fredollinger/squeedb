@@ -267,7 +267,7 @@ Row* squee_append_row_to_table(Table *table, Row *row) {
     Row *prev = table->row_list->first_row;
 
     // We need to find the second last row
-    while (SQUEE_TAIL != prev->next) {
+    while (SQUEE_TAIL != prev->next->field_t) {
         prev = prev->next;
     }
 
