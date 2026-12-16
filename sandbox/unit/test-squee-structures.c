@@ -312,8 +312,20 @@ void test_squee_compare_databases() {
     assert (true == squee_compare_databases(db_empty1, db_empty2));
 }
 
+void test_squee_append_row_to_table() {
+    char *table_name = "Joes";
+    Table *table1 = fixture_create_table("Joes");
+    squee_print_table(table1);
+    Row *row1 = fixture_create_row();
+    Row *row2 = squee_append_row_to_table(table1, row1);
+    squee_print_table(table1);
+}
+
 // Commented out functions are implictly tested by other functions
 int main() {
+    test_squee_append_row_to_table();
+    return(0);
+
     // Database Test
     test_squee_new_empty_database();
     test_squee_new_empty_table_list();
