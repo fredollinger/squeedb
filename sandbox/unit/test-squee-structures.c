@@ -33,6 +33,12 @@ Row* fixture_create_row() {
     return squee_create_row(header, cols, 4);
 }
 
+Row* fixture_create_row2() {
+    Header *header = fixture_create_header();
+	char *cols[] = {"Robert", "Cratchet", "25", "1.25"};
+    return squee_create_row(header, cols, 4);
+}
+
 Table* fixture_create_table(char *name) {
 	char *col_names[] = {"First Name", "Last Name", "Age", "Hourly Rate"};
 	char *datatypes[] = {"CHAR", "CHAR", "INT", "FLOAT"};
@@ -95,8 +101,7 @@ void check_row_list(RowList *row_list) {
     Row *curr = row_list->first_row;
     assert (SQUEE_DATA == curr->field_t);
     check_row(curr);
-    curr = curr->next;
-    assert (SQUEE_TAIL == curr->field_t);
+    assert (NULL == curr->next);
 }
 
 void check_header(Header *header) {
@@ -313,8 +318,21 @@ void test_squee_compare_databases() {
     assert (true == squee_compare_databases(db_empty1, db_empty2));
 }
 
+void test_squee_append_row_to_table() {
+    char *table_name = "Joes";
+    Table *table1 = fixture_create_table("Joes");
+    // squee_print_table(table1);
+    Row *row1 = fixture_create_row();
+    squee_append_row_to_table(table1, row1);
+    Row *row2 = fixture_create_row2();
+    squee_append_row_to_table(table1, row2);
+    squee_print_table(table1);
+}
+
 // Commented out functions are implictly tested by other functions
 int main() {
+    test_squee_append_row_to_table();
+
     // Database Test
     test_squee_new_empty_database();
     test_squee_new_empty_table_list();

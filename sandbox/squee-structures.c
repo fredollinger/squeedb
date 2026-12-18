@@ -18,13 +18,9 @@ static const char squee_end_of_row[2] = { SQUEE_END_ROW, '\0' };
 // HEADER METHODS
 Header* squee_new_empty_header() {
     Header *head = (Header*)malloc(sizeof(Header));
-    // Header *tail = (Header*)malloc(sizeof(Header));
     head->next =NULL;
     head->field_t = SQUEE_HEAD;
-    // tail->field_t = SQUEE_TAIL;
-    // tail->next = NULL;
     head->field_name = NULL;
-    // tail->field_name = NULL;
     return head;
 }
 
@@ -114,7 +110,6 @@ Table* squee_create_table(char *name, int num_cols, char* col_names[], char* dat
     table->name = strdup(name);
     table->header = squee_create_header_with_columns(num_cols, col_names, datatypes);
     table->field_t = SQUEE_DATA;
-    // FKO TODO NEED TO MAKE A squee_new_empty_row instead of this
     table->row_list = squee_new_empty_row_list();
     return table;
 }
@@ -250,17 +245,32 @@ Table* squee_get_table_by_name(char *table_name, Database *db) {
 }
 
 Row* squee_append_row_to_table(Table *table, Row *row) {
-    // Special case where the list is empty
+
+/*
+    if (NULL == table->row_list->first_row) {
+         table->row_list->first_row = row;
+         table->row_id = 1;
+         table->number_of_rows++;
+         row->id = table->row_id;
+         return row;
+    }
+*/
+
+    // Special case where the list is empty, only the tail will be there
     if (SQUEE_TAIL == table->row_list->first_row->field_t) {
         Row *last = table->row_list->first_row;
         table->row_list->first_row = row;
         row->next = last;
+        return row;
     }
 
     Row *prev = table->row_list->first_row;
+
+    // We need to find the second last row
     while (SQUEE_TAIL != prev->next->field_t) {
         prev = prev->next;
     }
+
     Row *last = prev->next;
     prev->next = row;
     row->next = last;
@@ -382,7 +392,7 @@ void squee_print_rows(RowList *row_list) {
         return;
     }
     Row *curr = row_list->first_row;
-    while (SQUEE_TAIL != curr->field_t) {
+    while (NULL != curr->next) {
 
         printf("print_rows() id [%i] type [", curr->id);
         squee_print_field_type(curr->field_t);
@@ -480,7 +490,7 @@ int squee_write_single_row_to_file(Row *row, FILE *fd) {
 
 int squee_write_rows_to_file(RowList *row_list, FILE *fd) {
     Row *curr = row_list->first_row;
-    while(SQUEE_TAIL != curr->field_t) {
+    while(NULL != curr->next) {
         squee_write_single_row_to_file(curr, fd);
         curr = curr->next; 
     }
@@ -622,18 +632,17 @@ Table* squee_parse_table_from_buffer (char **buffer, char **pbuffer) {
     Table *table = (Table*)malloc(sizeof(Table));
     table->row_list = squee_new_empty_row_list();
 
+
+    while (**pbuffer != SQUEE_START_HEADER) {
+        (*pbuffer)++;
+    }
     (*pbuffer)++;                  // skip START_HEADER
+
     char *start = *pbuffer;
+
     while (**pbuffer != SQUEE_UNIT_SEPARATOR) {
         (*pbuffer)++;
     }
-
-    /*
-    if (**pbuffer != SQUEE_START_HEADER) {
-        fprintf(stderr, "squee: expected START_HEADER, got 0x%02X\n", (unsigned char)**pbuffer);
-        abort();
-    }
-    */
 
     size_t len = *pbuffer - start;
     table->name = (char*)malloc(len + 1);
