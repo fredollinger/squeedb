@@ -808,12 +808,12 @@ bool squee_compare_tables(Table *table1, Table *table2) {
     while (SQUEE_TAIL != tbl1->field_t) {
         if (0 != strcmp(tbl1->name, tbl2->name)) {
             printf("Table names are not the same [%s] [%s] \n", tbl1->name, tbl2->name);
-            return false;
+            abort();
         }
         printf("");
         if (!squee_compare_headers(tbl1->header, tbl2->header)) {
             printf("Headers are not the same \n");
-            return false;
+            abort();
         }
         tbl1 = tbl1->next;
         tbl2 = tbl2->next;
@@ -824,11 +824,11 @@ bool squee_compare_tables(Table *table1, Table *table2) {
 
 bool squee_compare_databases(Database *database1, Database *database2) {
     if (database1->number_of_tables != database2->number_of_tables)  {
-        return false;
+        abort();
     }
     if (!squee_compare_tables(database1->table, database2->table)) {
         printf("Tables are not the same \n");
-        return false;
+        abort();
     }
     return true;
 }
