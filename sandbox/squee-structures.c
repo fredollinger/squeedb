@@ -260,20 +260,20 @@ Row* squee_append_row_to_table(Table *table, Row *row) {
     if (SQUEE_TAIL == table->row_list->first_row->field_t) {
         Row *last = table->row_list->first_row;
         table->row_list->first_row = row;
-        row->next = last;
+        row->next_row = last;
         return row;
     }
 
     Row *prev = table->row_list->first_row;
 
     // We need to find the second last row
-    while (SQUEE_TAIL != prev->next->field_t) {
-        prev = prev->next;
+    while (SQUEE_TAIL != prev->next_row->field_t) {
+        prev = prev->next_row;
     }
 
-    Row *last = prev->next;
-    prev->next = row;
-    row->next = last;
+    Row *last = prev->next_row;
+    prev->next_row = row;
+    row->next_row = last;
     table->row_id = table->row_id + 1;
     row->id = table->row_id;
     table->number_of_rows++;
@@ -392,14 +392,14 @@ void squee_print_rows(RowList *row_list) {
         return;
     }
     Row *curr = row_list->first_row;
-    while (NULL != curr->next) {
+    while (NULL != curr->next_row) {
 
         printf("print_rows() id [%i] type [", curr->id);
         squee_print_field_type(curr->field_t);
         printf("] \n");
 
         squee_print_row(curr);
-        curr = curr->next;
+        curr = curr->next_row;
     }
 
     printf("print_rows() id [%i] type [", curr->id);
@@ -490,9 +490,9 @@ int squee_write_single_row_to_file(Row *row, FILE *fd) {
 
 int squee_write_rows_to_file(RowList *row_list, FILE *fd) {
     Row *curr = row_list->first_row;
-    while(NULL != curr->next) {
+    while(NULL != curr->next_row) {
         squee_write_single_row_to_file(curr, fd);
-        curr = curr->next; 
+        curr = curr->next_row; 
     }
     return 0;
 }

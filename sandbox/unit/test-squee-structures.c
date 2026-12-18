@@ -64,7 +64,7 @@ void check_empty_header(Header *header) {
 void check_empty_row_list(RowList *row_list) {
     Row *row = row_list->first_row;
     assert (SQUEE_TAIL == row->field_t);
-    assert (NULL == row->next);
+    assert (NULL == row->next_row);
 }
 
 void check_row(Row *row) {
@@ -101,7 +101,7 @@ void check_row_list(RowList *row_list) {
     Row *curr = row_list->first_row;
     assert (SQUEE_DATA == curr->field_t);
     check_row(curr);
-    assert (NULL == curr->next);
+    assert (NULL == curr->next_row);
 }
 
 void check_header(Header *header) {
