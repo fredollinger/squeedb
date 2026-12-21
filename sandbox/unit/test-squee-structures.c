@@ -101,6 +101,9 @@ void check_row_list(RowList *row_list) {
     Row *curr = row_list->first_row;
     assert (SQUEE_DATA == curr->field_t);
     check_row(curr);
+    curr = curr->next_row;
+    // TODO Need to use NULL as the end instead
+    assert (SQUEE_TAIL == curr->field_t);
     assert (NULL == curr->next_row);
 }
 

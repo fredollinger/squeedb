@@ -260,6 +260,8 @@ Row* squee_append_row_to_table(Table *table, Row *row) {
     if (SQUEE_TAIL == table->row_list->first_row->field_t) {
         Row *last = table->row_list->first_row;
         table->row_list->first_row = row;
+        table->row_id = 0;
+        table->number_of_rows = 1;
         row->next_row = last;
         return row;
     }
@@ -275,6 +277,7 @@ Row* squee_append_row_to_table(Table *table, Row *row) {
     prev->next_row = row;
     row->next_row = last;
     table->row_id = table->row_id + 1;
+    table->number_of_rows = table->number_of_rows + 1;
     row->id = table->row_id;
     table->number_of_rows++;
     return row;

@@ -26,13 +26,17 @@ typedef enum { SQUEE_INT, SQUEE_FLOAT, SQUEE_STRING, SQUEE_DATE, SQUEE_DATA, SQU
 
 // Data Structures
 
+// First Row in a Linked List of Rows
+// What is id for?
 typedef struct RowList {
     struct Row *first_row;
     int id;
 } RowList;
 
+// Node in a linked list of Rows, started by RowList
+// and ends with NULL
 typedef struct Row {
-    struct Row *next;
+    struct Row *next_row;
     struct RowNode *next_row_node;
     Field_t field_t;
     int id;
