@@ -2,6 +2,10 @@
 
 ## Currently working on
 
+make test
+
+=========
+
 ./print-database.sh
 
 ===============

@@ -18,13 +18,3 @@ CREATE TABLE Employees \
     "Hourly Rate" FLOAT \
 \) \
 file.db;
-
-#lldb -- \
-./squeectl \
-CREATE TABLE Employees2 \
-\( "First Name" CHAR \
-   "Last Name" CHAR \
-    "Age" INT \
-    "Hourly Rate" FLOAT \
-\) \
-file.db;
