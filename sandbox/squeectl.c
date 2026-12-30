@@ -10,7 +10,7 @@
 void usage() {
     printf("usage: \n");
     printf("\n");
-    printf("./squeectl");
+    printf("./squeectl CREATE");
     printf("\n");
 }
 
@@ -109,6 +109,13 @@ int create_database(char *filename) {
 }
 
 void create(int argc, char* argv[]) {
+    // printf("CREATE argc [%i] \n", argc);
+
+    if (argc <= 2) {
+        create_help();
+        exit(0);
+    }
+
     if (0 == strcmp("SCHEMA", argv[2]) || 0 == strcmp("DATABASE", argv[2])) {
         exit(create_database(argv[3]));
     }
