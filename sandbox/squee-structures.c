@@ -612,7 +612,7 @@ Row* squee_read_row(Table *table, char **pbuffer) {
             default:
                 break;
         }
-        squee_append_row_node(row, node);
+        squee_append_row_node_to_row(row, node);
         // printf("==============  BEGIN squee_read_row() \n");
         // squee_print_row(row);
         // printf("=============== END squee_read_row() \n");
@@ -778,7 +778,7 @@ Database* squee_read_database_from_file(char *file) {
     return db;
 }
  
-void squee_append_row_node(Row *row, RowNode *node) {
+void squee_append_row_node_to_row(Row *row, RowNode *node) {
     RowNode *prev = row->next_row_node;
     while (SQUEE_TAIL != prev->next->field_t) {
         prev = prev->next;

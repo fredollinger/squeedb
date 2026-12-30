@@ -104,7 +104,7 @@ Row* squee_append_row_to_table(Table *table, Row *row);
 // Create an empty row node
 RowNode* squee_new_empty_row_node_list();
 // Given a row, append a row node onto it
-void squee_append_row_node(Row *row, RowNode *node);
+void squee_append_row_node_to_row(Row *row, RowNode *node);
 
 // Print Functions
 void squee_print_field_type(Field_t field_t);
