@@ -89,9 +89,13 @@ int create_table(int argc, char* argv[]) {
 
     printf("reading file [%s] \n", argv[argc - 1]);
     Database *db = squee_read_database_from_file(argv[argc - 1]);
+    fprintf(stderr, "read ok 1\n"); 
     Table *table = squee_create_table(argv[3], c, col_names, datatypes);
+    fprintf(stderr, "read ok 2\n"); 
     squee_append_table(db, table);
+    fprintf(stderr, "read ok 3\n"); 
     squee_write_database_to_file(argv[argc - 1], db);
+    fprintf(stderr, "read ok 4\n"); 
     return 0;
 }
 

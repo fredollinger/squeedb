@@ -9,7 +9,7 @@
 
 # ./squee-create-table Employees First_Name CHAR Last_Name CHAR Age INT Hourly_Rate FLOAT file.db
 
-lldb -- \
+#lldb -- \
  ./squeectl \
  CREATE TABLE Employees2 \
  \( "First Name" CHAR \
@@ -17,4 +17,4 @@ lldb -- \
      "Age" INT \
      "Hourly Rate" FLOAT \
  \) \
- file.db;
+file.db;
