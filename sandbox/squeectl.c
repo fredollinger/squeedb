@@ -108,6 +108,8 @@ int create_database(char *filename) {
     }
 
     fprintf(fd, SQUEE_FILE_SIGNATURE);
+    fprintf(fd, "%c0%c", SQUEE_UNIT_SEPARATOR, SQUEE_UNIT_SEPARATOR);
+
     fclose(fd);
     return(0);
 }

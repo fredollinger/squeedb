@@ -1,7 +1,7 @@
 .PHONY: force
 
 CC=clang
-CFLAGS += -g -O0 -fno-omit-frame-pointer -O0 -fsanitize=address,undefined -Wall -Werror -Wextra  
+CFLAGS += -g -O0 -fno-omit-frame-pointer -O0 -fsanitize=address,undefined -Wall -Werror -Wextra
 #CFLAGS += -g -O0 -fsanitize=address -fno-omit-frame-pointer
 #LDFLAGS += -fsanitize=address
 

@@ -57,7 +57,6 @@ Header* squee_create_header_with_columns(int num_cols, char* col_names[], char *
     Header *curr = head;
 
     for (int i = 0; i < num_cols; i++) {
-        // printf("squee_create_header_with_columns() [%s] [%s] \n", col_names[i], datatypes[i]);
         Header *neu = (Header*)malloc(sizeof(Header));
         neu->field_name = strdup(col_names[i]);
         neu->field_t = squee_get_field_int(datatypes[i]);
@@ -65,6 +64,7 @@ Header* squee_create_header_with_columns(int num_cols, char* col_names[], char *
         neu->next = curr->next->next;
         curr = neu;
     }
+    curr->next = NULL;
     return head;
 }
 
@@ -658,9 +658,6 @@ Table* squee_parse_table_from_buffer (char **pbuffer) {
     (*pbuffer)++;      // Skip UNIT_SEPARATOR
 
     int num_rows = (int)**pbuffer - 48;
-    // printf("read table start [%s] [%zu] \n", start, len);
-    // printf("read table name [%s] [%zu] \n", table->name, len);
-    // printf("number of rows [%i] \n", num_rows);
     (*pbuffer) = (*pbuffer) + 2;      // Skip past num_rows
 
     // Read the header
@@ -693,11 +690,11 @@ Table* squee_parse_table_from_buffer (char **pbuffer) {
         type_str[len] = '\0';
         int field_type = atoi(type_str);
 
-        // printf("squee_read_table_from_file() adding header [%s] \n", field_name);
         last = squee_header_add_column(last, field_name, field_type);
    
         (*pbuffer)++;
     } // END READ HEADER
+    last->next = NULL; // NULL terminate the header
     // squee_print_header(table->header);
 
     // TODO READ TABLE

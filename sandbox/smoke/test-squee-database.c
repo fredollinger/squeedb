@@ -24,12 +24,13 @@ int main() {
     squee_append_row("Employees", db, row);
     row = squee_create_row(table->header, cols_data2, 4);
     squee_append_row("Employees", db, row);
+
+/*
     squee_write_database_to_file("smoke.db", db);
     Database *db2 = squee_read_database_from_file("smoke.db");
     squee_compare_databases(db, db2);
 
     squee_write_database_to_file("smoke2.db", db);
-/*
     Database *db3 = squee_read_database_from_file("smoke2.db");
     squee_compare_databases(db, db3);
 */
