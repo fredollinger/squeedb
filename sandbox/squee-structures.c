@@ -8,12 +8,14 @@
 
 #include "squee-structures.h"
 
+/*
 static const char squee_start_of_header[2] = { SQUEE_START_HEADER, '\0' };
 static const char squee_unit_separator[2] = { SQUEE_UNIT_SEPARATOR, '\0' };
 static const char squee_record_separator[2] = { SQUEE_RECORD_SEPARATOR, '\0' };
 static const char squee_end_of_header[2] =  { SQUEE_END_HEADER, '\0' };
 static const char squee_start_of_row[2] = { SQUEE_START_ROW, '\0' };
 static const char squee_end_of_row[2] = { SQUEE_END_ROW, '\0' };
+*/
 
 // HEADER METHODS
 Header* squee_new_empty_header() {
@@ -501,9 +503,11 @@ int squee_write_rows_to_file(RowList *row_list, FILE *fd) {
 }
 
 // TODO NEED TO POPULATE THIS
+/*
 int squee_write_table_to_file(Table *table, FILE *fd) {
     return 0;
 }
+*/
 
 int squee_write_table_header_to_file(Header *header, char *name, int number_of_rows, FILE *fd) {
     fprintf(fd, "%c", SQUEE_START_HEADER);
@@ -631,7 +635,7 @@ Row* squee_read_row(Table *table, char **pbuffer) {
     printf("current char: %d\n", (unsigned char)**pbuffer);
     */
 
-Table* squee_parse_table_from_buffer (char **buffer, char **pbuffer) {
+Table* squee_parse_table_from_buffer (char **pbuffer) {
     Table *table = (Table*)malloc(sizeof(Table));
     table->row_list = squee_new_empty_row_list();
 
@@ -769,7 +773,7 @@ Database* squee_read_database_from_file(char *file) {
     Table *table;
     for (int i = 0; i < num_tables; i++) {
         // printf("read_table() [%i] \n", i);
-        table = squee_parse_table_from_buffer(&buffer, &pbuffer);
+        table = squee_parse_table_from_buffer(&pbuffer);
         // printf("TABLE: \n");
         // squee_print_table(table);
         squee_append_table(db, table);
