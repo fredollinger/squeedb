@@ -69,9 +69,9 @@ Header* squee_create_header_with_columns(int num_cols, char* col_names[], char *
 Header* squee_new_header_with_columns(int begin, int end, char* cols[]) {
     Header *head = squee_new_empty_header();
     Header *curr = head;
-    char *endptr;
+    // char *endptr;
     end = end * 2;
-    int type;
+    // int type;
 
     for (int i = begin; i < end; i = i + 2) {
         // printf("squee_new_header_with_columns() entry [%s] \n", cols[i]);
@@ -139,7 +139,7 @@ bool squee_append_table(Database *db, Table *table) {
 }
 
 Table* squee_new_table_with_header(char *name, int begin, int end, char* cols[]) {
-    int i;
+    // int i;
     Table *tbl = (Table*) malloc(sizeof(Table));
     size_t name_len = strlen(name);
     tbl->name = (char*)malloc(name_len + 1);
@@ -171,7 +171,7 @@ Row* squee_create_row(Header *header, char* cols[], int len) {
         hdr_p = hdr_p->next;
     }
 
-    int i = 0;
+    // int i = 0;
     for(int i = 0; i < len; i++) {
         RowNode *neu = (RowNode*)malloc(sizeof(RowNode));
         neu->field_t = hdr_p->field_t;
@@ -712,15 +712,15 @@ Table* squee_parse_table_from_buffer (char **buffer, char **pbuffer) {
     return table;
 }
 Database* squee_read_database_from_file(char *file) {
-    int type, num_tables = 0;
-    char *endptr = NULL;
+    int num_tables = 0;
+    // char *endptr = NULL;
     char *buffer; // pointer to read entire file into memory
     char *pbuffer = NULL; // pointer to current working character
-    char *tok, *col, *type_s, *prev;
+    // char *tok, *col, *type_s, *prev;
     const char *magic = SQUEE_FILE_SIGNATURE;
 
-    size_t len;
-    char value_str[256];
+    // size_t len;
+    // char value_str[256];
 
     FILE *fd = fopen(file, "rb");
     Database *db = squee_new_empty_database();
@@ -753,11 +753,11 @@ Database* squee_read_database_from_file(char *file) {
 
     // printf("squee_read_db(): ");
 
-    int c = 0;
+    // int c = 0;
     while (SQUEE_UNIT_SEPARATOR != *pbuffer) {
         // printf("[%c] \n", (char)*pbuffer);
         pbuffer++;
-        c++;
+        // c++;
     }
     printf("\n");
 
