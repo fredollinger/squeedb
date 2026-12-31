@@ -717,14 +717,9 @@ Table* squee_parse_table_from_buffer (char **pbuffer) {
 }
 Database* squee_read_database_from_file(char *file) {
     int num_tables = 0;
-    // char *endptr = NULL;
     char *buffer; // pointer to read entire file into memory
     char *pbuffer = NULL; // pointer to current working character
-    // char *tok, *col, *type_s, *prev;
     const char *magic = SQUEE_FILE_SIGNATURE;
-
-    // size_t len;
-    // char value_str[256];
 
     FILE *fd = fopen(file, "rb");
     Database *db = squee_new_empty_database();
@@ -755,27 +750,21 @@ Database* squee_read_database_from_file(char *file) {
         return(db);
     }
 
-    // printf("squee_read_db(): ");
+    char *end = buffer + filesize;
 
-    // int c = 0;
-    while (SQUEE_UNIT_SEPARATOR != *pbuffer) {
-        // printf("[%c] \n", (char)*pbuffer);
+    while (pbuffer < end && SQUEE_UNIT_SEPARATOR != *pbuffer) {
         pbuffer++;
-        // c++;
     }
+
     printf("\n");
 
     pbuffer++;
     num_tables = (int)*pbuffer - 48;
-    // printf("number of tables [%i] \n", num_tables);
     pbuffer = pbuffer + 2; // skip past the number and delimiter
     
     Table *table;
     for (int i = 0; i < num_tables; i++) {
-        // printf("read_table() [%i] \n", i);
         table = squee_parse_table_from_buffer(&pbuffer);
-        // printf("TABLE: \n");
-        // squee_print_table(table);
         squee_append_table(db, table);
     }
 
@@ -799,6 +788,7 @@ bool squee_compare_headers(Header *header1, Header *header2) {
     if (NULL == header1 && NULL == header2) return true;
     Header *hdr1 = header1->next;
     Header *hdr2 = header2->next;
+
     // If both headers are NULL then they are equal
     if (NULL == hdr1 && NULL == hdr2) return true;
     while (NULL != hdr1) {
